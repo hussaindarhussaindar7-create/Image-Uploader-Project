@@ -4,18 +4,18 @@ import multer from 'multer'
 import path from 'path'
 
 
-const app = express()
+try { process.loadEnvFile(); } catch {} const app = express()
 
 import {v2 as cloudinary} from 'cloudinary';
 
 cloudinary.config({
-  cloud_name: 'dqnfwhkx0',
-  api_key: '392916656856244',
-  api_secret: 'oKOFON0PhKymeCp8B1fglMA2p9Q'
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
 mongoose.connect(
-   "mongodb+srv://hailuomonu_db_user:xkHJvXAhyfNY3IdL@cluster0.i3uti3g.mongodb.net/",{
+   process.env.MONGO_URI,{
     dbName: "Nodejs_Mastery_Course" 
    }
    

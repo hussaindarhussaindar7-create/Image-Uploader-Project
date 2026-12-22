@@ -24,7 +24,7 @@ A small Node.js and Express app for uploading images. Files are handled with Mul
    npm install
    ```
 
-2. Configure your own Cloudinary credentials through environment variables before running the app. Never commit real credential values.
+2. Copy `.env.example` to `.env` and fill in `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, and `MONGO_URI` with your own values. Never commit real credential values.
 
 3. Start the server:
 
